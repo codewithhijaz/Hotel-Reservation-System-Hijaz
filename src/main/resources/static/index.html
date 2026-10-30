@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haven House | Luxury Resort & Urban Retreat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">H</span>
+      <span>HAVEN <small>HOUSE HOTEL & RESIDENCES</small></span>
+    </a>
+    <nav>
+      <a href="#rooms">Rooms & Suites</a>
+      <a href="#experiences">Experiences</a>
+      <a href="#hotel-info">Hotel Details</a>
+      <a href="#my-booking">My Booking</a>
+      <span id="user-display" class="user-display hidden"></span>
+      <button class="btn btn-outline btn-small" id="login-nav">Sign in</button>
+      <button class="btn btn-outline btn-small hidden" id="logout-btn">Sign out</button>
+      <button class="btn btn-dark btn-small hidden" id="admin-nav">Admin portal ↗</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="luxury-badge">★ 5-STAR LUXURY RESORT & URBAN RETREAT</div>
+        <h1>Find your own<br><em>kind of escape.</em></h1>
+        <p class="hero-copy">Bespoke guestrooms, Michelin-inspired dining, and holistic Ayurvedic wellness crafted for the discerning traveler.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a class="btn btn-light" href="#rooms">Explore Suites <span>↗</span></a>
+          <a class="btn btn-outline" style="color:white;border-color:rgba(255,255,255,.4)" href="#experiences">View Amenities <span>↓</span></a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>4.95 ★</strong><span>CONDE NAST CHOICE</span></div>
+          <div class="hero-stat"><strong>40</strong><span>CURATED RESORT SUITES</span></div>
+          <div class="hero-stat"><strong>24/7</strong><span>BUTLER SERVICE</span></div>
+          <div class="hero-stat"><strong>100%</strong><span>GUEST SATISFACTION</span></div>
+        </div>
+      </div>
+      <div class="hero-note">
+        <span class="note-line"></span>
+        <span>COMFORT, CONSIDERED.</span>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SEARCH STRIP -->
+    <section class="search-strip">
+      <div class="search-intro">
+        <span class="eyebrow">PLAN YOUR LUXURY STAY</span>
+        <h2>Check availability</h2>
+      </div>
+      <form id="availability-form" class="search-form">
+        <label>CHECK IN
+          <input id="search-in" type="date" required>
+        </label>
+        <label>CHECK OUT
+          <input id="search-out" type="date" required>
+        </label>
+        <label>GUESTS
+          <select id="search-guests">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+            <option value="5">5+ guests</option>
+          </select>
+        </label>
+        <button class="btn btn-dark" type="submit" id="search-submit-btn">Find a room <span>→</span></button>
+      </form>
+    </section>
+
+    <!-- ROOMS & SUITES SECTION -->
+    <section class="section rooms-section" id="rooms">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ACCOMMODATIONS</p>
+          <h2>Bespoke rooms & suites</h2>
+        </div>
+        <p>Italian marble baths, organic cotton linens, and private terraces.<br>Crafted for peaceful relaxation.</p>
+      </div>
+
+      <!-- Category Filter Pills & Sort Bar -->
+      <div class="room-filter-bar">
+        <div class="filter-pills">
+          <button class="filter-pill active" data-type="ALL" onclick="filterRoomCategory('ALL', this)">All Suites (<span id="count-all">40</span>)</button>
+          <button class="filter-pill" data-type="SINGLE" onclick="filterRoomCategory('SINGLE', this)">Classic Single (<span id="count-single">1</span>)</button>
+          <button class="filter-pill" data-type="DOUBLE" onclick="filterRoomCategory('DOUBLE', this)">Double Rooms (<span id="count-double">10</span>)</button>
+          <button class="filter-pill" data-type="DELUXE" onclick="filterRoomCategory('DELUXE', this)">Deluxe Rooms (<span id="count-deluxe">9</span>)</button>
+          <button class="filter-pill" data-type="SUITE" onclick="filterRoomCategory('SUITE', this)">Luxury Suites (<span id="count-suite">20</span>)</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="muted" style="font-size:11px">Sort by:</span>
+          <select class="room-sort-select" id="room-sort" onchange="sortRooms(this.value)">
+            <option value="RECOMMENDED">Curated Recommendation</option>
+            <option value="PRICE_ASC">Price: Low to High</option>
+            <option value="PRICE_DESC">Price: High to Low</option>
+            <option value="CAPACITY_DESC">Guest Capacity</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Dates Indicator Banner -->
+      <div id="active-search-banner" class="hidden" style="margin-bottom:24px;padding:14px 20px;background:#faf7f0;border:1px solid rgba(197,160,89,0.3);border-left:4px solid var(--gold);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink);border-radius:2px;">
+        <span>Showing verified available suites for: <strong id="banner-dates" style="color:var(--gold-dark)"></strong> (<strong id="banner-nights"></strong>)</span>
+        <button type="button" class="table-action" onclick="resetSearchDates()">Clear dates & view all rooms</button>
+      </div>
+
+      <!-- Dynamic Room Grid -->
+      <div id="room-grid" class="room-grid">
+        <div class="loading">Loading our curated suites…</div>
+      </div>
+    </section>
+
+    <!-- CURATED EXPERIENCES & RESORT AMENITIES -->
+    <section class="section" id="experiences" style="background:#f5f0e4;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WORLD-CLASS AMENITIES</p>
+          <h2>Curated experiences</h2>
+        </div>
+        <p>Beyond luxurious accommodations, immerse yourself in our signature resort offerings.</p>
+      </div>
+      <div class="experiences-grid">
+        <article class="experience-card">
+          <div class="experience-photo" style="background-image:url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="experience-body">
+            <h3>Azure Rooftop Infinity Pool</h3>
+            <p>Heated glass-edge pool with 360-degree city skyline and ocean views, accompanied by private luxury cabanas and mixologist cocktail service.</p>
+          </div>
+        </article>
+        <article class="experience-card">
+          <div class="experience-photo" style="background-image:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="experience-body">
+            <h3>Saffron Dining & Speakeasy</h3>
+            <p>Michelin-inspired farm-to-table cuisine prepared by Executive Chefs, paired with a temperature-controlled subterranean wine cellar and jazz lounge.</p>
+          </div>
+        </article>
+        <article class="experience-card">
+          <div class="experience-photo" style="background-image:url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="experience-body">
+            <h3>Aurum Holistic Wellness & Spa</h3>
+            <p>Private cedar saunas, Himalayan salt relaxation lounges, and bespoke Ayurvedic therapies guided by certified holistic wellness practitioners.</p>
+          </div>
+        </article>
+        <article class="experience-card">
+          <div class="experience-photo" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="experience-body">
+            <h3>Private Yacht & Chauffeur</h3>
+            <p>Complimentary luxury airport transfers in our fleet of Mercedes Maybachs and optional private coastal sunset charters upon request.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOTEL DETAILS & GUEST SERVICES -->
+    <section class="section" id="hotel-info">
+      <div class="hotel-details-grid">
+        <div>
+          <p class="eyebrow">ABOUT HAVEN HOUSE</p>
+          <h2 style="font:clamp(28px,3.5vw,38px)/1.2 var(--serif);margin:0 0 16px;font-weight:500">A sanctuary where timeless hospitality meets modern luxury.</h2>
+          <p style="color:var(--muted);line-height:1.8;font-size:13px;margin-bottom:20px">
+            Established on the historic waterfront, Haven House was designed to provide guests with an escape from the city’s pace. Each suite is an architectural showcase featuring hand-laid Italian marble, soundproofed acoustic walls, bespoke furnishings, and intuitive smart environmental controls.
+          </p>
+          <div class="details-feature-list">
+            <div class="details-feature-item">
+              <span style="font-size:20px">⚜</span>
+              <div>
+                <strong>24/7 Dedicated Concierge</strong>
+                <span>Personalized itineraries, dining reservations, and in-suite assistance anytime.</span>
+              </div>
+            </div>
+            <div class="details-feature-item">
+              <span style="font-size:20px">🍽</span>
+              <div>
+                <strong>24-Hour In-Suite Dining</strong>
+                <span>Artisanal breakfast, late-night gourmet supper, and sommelier wine service.</span>
+              </div>
+            </div>
+            <div class="details-feature-item">
+              <span style="font-size:20px">🚗</span>
+              <div>
+                <strong>Valet & EV Supercharging</strong>
+                <span>Complimentary subterranean valet parking with universal fast-charging stations.</span>
+              </div>
+            </div>
+            <div class="details-feature-item">
+              <span style="font-size:20px">🐾</span>
+              <div>
+                <strong>Pet-Friendly Luxury</strong>
+                <span>Dedicated pet beds, gourmet pet culinary menus, and walking concierges.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#faf8f2;border:1px solid var(--line);padding:32px">
+          <p class="eyebrow">AT A GLANCE</p>
+          <h3 style="font:22px var(--serif);margin:0 0 16px;font-weight:500">Resort Specifications</h3>
+          <ul style="list-style:none;padding:0;margin:0;font-size:12px;line-height:2.2;color:#35443d">
+            <li><strong>Check-in:</strong> 3:00 PM · Early arrival upon request</li>
+            <li><strong>Check-out:</strong> 12:00 PM · Flexible late departure</li>
+            <li><strong>Location:</strong> 104 Waterfront Esplanade, Haven Bay</li>
+            <li><strong>Proximity:</strong> 15 mins to International Terminal</li>
+            <li><strong>High-Speed Wi-Fi:</strong> Complimentary 1 Gbps fiber</li>
+            <li><strong>Housekeeping:</strong> Twice-daily service & evening turndown</li>
+            <li><strong>Concierge Desk:</strong> +91 (0) 22 8899 0011</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS & PRESS -->
+    <section class="section" style="background:#182a26;color:white;padding:75px 8%">
+      <div class="section-heading" style="margin-bottom:10px">
+        <div>
+          <p class="eyebrow light">CRITICS & GUEST ACCLAIM</p>
+          <h2 style="color:white">Memorable stays, recorded.</h2>
+        </div>
+        <p style="color:#d3ddd5">Recognized among the finest independent boutique hotels.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>“Haven House sets a new benchmark for serene urban luxury. The rooftop pool at sunset and the impeccable butler attention made our anniversary unforgettable.”</p>
+          <span class="testimonial-author">Condé Nast Traveler <small>Global Luxury Hotel Guide</small></span>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>“The Penthouse Suite is sensational. From the private terrace jacuzzi to the thoughtful Nespresso bar and rain shower, every detail feels genuinely considered.”</p>
+          <span class="testimonial-author">Alexander Vance <small>Verified Guest · London, UK</small></span>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>“Seamless reservation and check-in experience. The spa treatments were world-class and the quiet soundproofing allowed for the best sleep I've had in years.”</p>
+          <span class="testimonial-author">Meera & Rahul Kapoor <small>Verified Guests · Mumbai, India</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER BOOKING LOOKUP SECTION -->
+    <section class="booking-section" id="my-booking">
+      <div class="booking-copy">
+        <p class="eyebrow light">YOUR STAYS & RESERVATIONS</p>
+        <h2>Your Stays,<br><em>At a glance.</em></h2>
+        <p id="booking-copy-desc">Sign in with your email to view your upcoming bookings and past stay history, or download your itemized invoices.</p>
+      </div>
+      <div class="lookup-form" id="lookup-wrapper">
+        <div id="customer-session-banner" class="hidden" style="background:rgba(255,255,255,0.08);padding:12px 14px;font-size:12px;border-left:3px solid var(--gold);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            Signed in as <strong><span id="customer-banner-user"></span></strong>
+          </div>
+          <button type="button" class="btn btn-outline btn-small" id="refresh-my-bookings-btn" style="color:white;border-color:rgba(255,255,255,0.4);font-size:10px;padding:4px 8px">Refresh Stays</button>
+        </div>
+        <form id="lookup-form" style="margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
+          <div id="lookup-email-field">
+            <label>Email address
+              <input type="email" id="lookup-email" placeholder="you@example.com" required>
+            </label>
+            <button class="btn btn-light" type="submit" id="lookup-submit-btn" style="margin-top:12px">Find my bookings →</button>
+          </div>
+        </form>
+        <div id="lookup-results" class="lookup-results"></div>
+      </div>
+    </section>
+
+    <!-- PROMISE PILLARS -->
+    <section class="section promise">
+      <div class="promise-item">
+        <span>01</span>
+        <h3>Thoughtful comfort</h3>
+        <p>Acoustic soundproofing, Simmons mattresses, and organic bamboo linens in every room.</p>
+      </div>
+      <div class="promise-item">
+        <span>02</span>
+        <h3>Clear, honest pricing</h3>
+        <p>Transparent rates with complete GST tax itemization and zero hidden surcharge fees.</p>
+      </div>
+      <div class="promise-item">
+        <span>03</span>
+        <h3>Effortless flexibility</h3>
+        <p>Simple self-service cancellation, early check-in requests, and instant digital billing.</p>
+      </div>
+    </section>
+
+    <!-- STAFF & ADMIN WORKSPACE (HIDDEN FROM GUESTS) -->
+    <section class="admin-section hidden" id="admin-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">HOTEL MANAGEMENT SYSTEM (PMS)</p>
+          <h2>Staff operations dashboard</h2>
+        </div>
+        <button class="btn btn-outline" id="close-admin">Back to website</button>
+      </div>
+
+      <!-- Admin Tab Navigation -->
+      <div class="admin-nav-tabs">
+        <button class="admin-tab-btn active" id="tab-btn-reservations" type="button" onclick="switchAdminTab('reservations')">Reservations PMS</button>
+        <button class="admin-tab-btn" id="tab-btn-rooms" type="button" onclick="switchAdminTab('rooms')">Rooms & Housekeeping</button>
+        <button class="admin-tab-btn hidden" id="tab-btn-reports" type="button" onclick="switchAdminTab('reports')">Operational Reports</button>
+        <button class="admin-tab-btn hidden" id="tab-btn-audit" type="button" onclick="switchAdminTab('audit')">Audit & Notifications</button>
+        <button class="admin-tab-btn hidden" id="tab-btn-users" type="button" onclick="switchAdminTab('users')">User Accounts</button>
+      </div>
+
+      <!-- Quick KPI Strip -->
+      <div class="stats-grid" id="stats-grid"></div>
+
+      <!-- TAB 1: RESERVATIONS -->
+      <div id="tab-panel-reservations">
+        <div class="admin-card">
+          <div class="admin-card-heading">
+            <h3>Guest reservations lifecycle</h3>
+            <div class="table-toolbar">
+              <label style="display:flex;align-items:center;gap:6px;font-size:10px">Status:
+                <select id="res-status-filter" onchange="filterReservations()">
+                  <option value="">All statuses</option>
+                  <option value="CONFIRMED">CONFIRMED</option>
+                  <option value="CHECKED_IN">CHECKED_IN</option>
+                  <option value="CHECKED_OUT">CHECKED_OUT</option>
+                  <option value="COMPLETED">COMPLETED</option>
+                  <option value="CANCELLED">CANCELLED</option>
+                  <option value="NO_SHOW">NO_SHOW</option>
+                </select>
+              </label>
+              <input type="text" id="res-search-input" placeholder="Search guest or room…" oninput="filterReservations()" style="padding:6px 10px;font-size:11px">
+              <button class="btn btn-outline btn-small" id="refresh-admin">Refresh</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Booking</th>
+                  <th>Guest</th>
+                  <th>Room</th>
+                  <th>Dates</th>
+                  <th>Total / Balance</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="reservation-table">
+                <tr><td colspan="7">Loading reservations…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ROOMS & HOUSEKEEPING -->
+      <div id="tab-panel-rooms" class="hidden">
+        <div class="admin-grid">
+          <div class="admin-card room-inventory-card">
+            <div class="admin-card-heading">
+              <div>
+                <h3>Room inventory & housekeeping status</h3>
+                <span class="muted">Manage room availability, maintenance, and sanitation workflow</span>
+              </div>
+              <div class="table-toolbar">
+                <label style="display:flex;align-items:center;gap:6px;font-size:10px">Status:
+                  <select id="room-status-filter" onchange="filterRoomsTable()">
+                    <option value="">All statuses</option>
+                    <option value="AVAILABLE">AVAILABLE</option>
+                    <option value="OCCUPIED">OCCUPIED</option>
+                    <option value="DIRTY">DIRTY</option>
+                    <option value="CLEANING">CLEANING</option>
+                    <option value="INSPECTION">INSPECTION</option>
+                    <option value="MAINTENANCE">MAINTENANCE</option>
+                  </select>
+                </label>
+                <button class="btn btn-outline btn-small" onclick="loadAdmin()">Refresh</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Room</th>
+                    <th>Type</th>
+                    <th>Rate/night</th>
+                    <th>Capacity</th>
+                    <th>Housekeeping Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="room-table">
+                  <tr><td colspan="6">Loading rooms…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="admin-card" id="add-room-card">
+            <h3>Add a room</h3>
+            <p class="muted" style="margin-top:-12px;margin-bottom:16px">Authorized Managers and Administrators only</p>
+            <form id="add-room-form" class="stack-form">
+              <label>Room number
+                <input type="number" id="new-room-number" min="1" required>
+              </label>
+              <label>Room type
+                <select id="new-room-type">
+                  <option>SINGLE</option>
+                  <option>DOUBLE</option>
+                  <option>DELUXE</option>
+                  <option>SUITE</option>
+                </select>
+              </label>
+              <label>Price per night (₹)
+                <input type="number" id="new-room-price" min="1" required>
+              </label>
+              <label>Guest capacity
+                <input type="number" id="new-room-capacity" min="1" max="10" value="2" required>
+              </label>
+              <label>Description
+                <input type="text" id="new-room-description" placeholder="A comfortable room…">
+              </label>
+              <button class="btn btn-dark" type="submit">Add room +</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: OPERATIONAL REPORTS -->
+      <div id="tab-panel-reports" class="hidden">
+        <div class="admin-card" style="margin-bottom:20px">
+          <div class="admin-card-heading">
+            <div>
+              <h3>Executive Operational Analytics</h3>
+              <span class="muted">Live KPIs across revenue, occupancy, reservations, and housekeeping</span>
+            </div>
+            <div class="table-toolbar">
+              <label style="display:flex;align-items:center;gap:6px;font-size:10px">Date:
+                <input type="date" id="report-date-input">
+              </label>
+              <button class="btn btn-dark btn-small" id="run-report-btn" onclick="fetchSummaryReport()">Run report</button>
+            </div>
+          </div>
+          <div id="report-content" style="margin-top:16px">
+            <div class="loading">Select a date or click Run Report to view metrics.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: AUDIT & NOTIFICATIONS -->
+      <div id="tab-panel-audit" class="hidden">
+        <div class="admin-grid">
+          <div class="admin-card">
+            <div class="admin-card-heading">
+              <h3>System audit trail</h3>
+              <button class="btn btn-outline btn-small" onclick="loadAuditLogs()">Refresh</button>
+            </div>
+            <p class="muted" style="margin-top:-10px;margin-bottom:12px">Immutable record of security and administrative actions</p>
+            <div id="audit-logs-container" class="audit-list">
+              <div class="loading">Loading audit records…</div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-heading">
+              <h3>System notifications</h3>
+              <button class="btn btn-outline btn-small" onclick="loadNotifications()">Refresh</button>
+            </div>
+            <p class="muted" style="margin-top:-10px;margin-bottom:12px">Simulated customer emails and guest event dispatches</p>
+            <div id="notifications-container" class="notif-list">
+              <div class="loading">Loading notifications…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: USER MANAGEMENT -->
+      <div id="tab-panel-users" class="hidden">
+        <div class="admin-grid">
+          <div class="admin-card user-mgmt-card" id="user-mgmt-card">
+            <div class="admin-card-heading">
+              <h3>User accounts</h3>
+              <button class="btn btn-outline btn-small" id="refresh-users-btn">Refresh</button>
+            </div>
+            <p class="muted" style="margin-top:-10px;margin-bottom:14px">Manage system access, roles, and administrative password resets</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="user-table">
+                  <tr><td colspan="5">Loading users…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="admin-card" id="create-user-card">
+            <h3>Create user</h3>
+            <form id="create-user-form" class="stack-form">
+              <label>Username
+                <input type="text" id="new-user-username" required minlength="3" maxlength="50" placeholder="e.g. staff_member">
+              </label>
+              <label>Email
+                <input type="email" id="new-user-email" required maxlength="150" placeholder="staff@havenhouse.com">
+              </label>
+              <label>Password
+                <input type="password" id="new-user-password" required minlength="6" placeholder="••••••••">
+              </label>
+              <label>Role
+                <select id="new-user-role">
+                  <option value="CUSTOMER">CUSTOMER</option>
+                  <option value="RECEPTIONIST">RECEPTIONIST</option>
+                  <option value="MANAGER">MANAGER</option>
+                  <option value="ADMIN">ADMIN</option>
+                </select>
+              </label>
+              <button class="btn btn-dark" type="submit">Create user +</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#home">
+      <span class="brand-mark">H</span>
+      <span>HAVEN <small>HOUSE HOTEL & RESIDENCES</small></span>
+    </a>
+    <p>Crafted for the moments that matter.</p>
+    <span>HAVEN BAY WATERFRONT ESPLANADE · HOTEL RESERVATION SYSTEM</span>
+  </footer>
+
+  <!-- SIGN IN & REGISTER MODAL -->
+  <div class="modal-backdrop hidden" id="login-modal">
+    <div class="modal" style="max-width:440px">
+      <button class="modal-close" id="login-modal-close" aria-label="Close">×</button>
+      <p class="eyebrow" style="margin-bottom:6px">HAVEN HOUSE ACCOUNT</p>
+
+      <!-- Auth Mode Switcher -->
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="auth-tab-signin" onclick="switchAuthTab('signin')">Sign In</button>
+        <button type="button" class="auth-tab-btn" id="auth-tab-register" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+
+      <!-- SIGN IN PANEL -->
+      <div id="auth-panel-signin">
+        <h2 style="margin-bottom:4px">Welcome back</h2>
+        <p class="muted" style="margin-top:0;margin-bottom:18px">Sign in with your email or username to access your reservations.</p>
+        <form id="login-form" class="stack-form">
+          <label>Username or Email Address
+            <input id="login-username" required placeholder="name@example.com or username" autocomplete="username">
+          </label>
+          <label>Password
+            <input id="login-password" type="password" required placeholder="••••••••" autocomplete="current-password">
+          </label>
+          <div id="login-error" class="estimate hidden" style="color:#873f2d;background:#f5e2dc"></div>
+          <button class="btn btn-dark btn-full" type="submit">Sign in →</button>
+          <p style="font-size:12px;text-align:center;margin-top:14px;color:var(--muted)">
+            Don't have an account? <a href="javascript:void(0)" onclick="switchAuthTab('register')" style="color:var(--gold-dark);font-weight:600;text-decoration:underline">Create an account</a>
+          </p>
+        </form>
+      </div>
+
+      <!-- CREATE ACCOUNT / REGISTER PANEL -->
+      <div id="auth-panel-register" class="hidden">
+        <h2 style="margin-bottom:4px">Create account</h2>
+        <p class="muted" style="margin-top:0;margin-bottom:18px">Register with your email to reserve suites and manage your stays.</p>
+        <form id="register-form" class="stack-form">
+          <label>Full Name
+            <input id="reg-name" required placeholder="e.g. Alexander Vance" autocomplete="name">
+          </label>
+          <label>Email Address
+            <input id="reg-email" type="email" required placeholder="alexander@example.com" autocomplete="email">
+          </label>
+          <label>Username (optional)
+            <input id="reg-username" placeholder="e.g. alexander_vance" autocomplete="username">
+          </label>
+          <label>Phone Number (optional)
+            <input id="reg-phone" type="tel" placeholder="+1 555-0199 or +91 98765 43210" autocomplete="tel">
+          </label>
+          <label>Choose Password (min 6 characters)
+            <input id="reg-password" type="password" required minlength="6" placeholder="••••••••" autocomplete="new-password">
+          </label>
+          <div id="reg-error" class="estimate hidden" style="color:#873f2d;background:#f5e2dc"></div>
+          <button class="btn btn-dark btn-full" type="submit">Register & Sign in →</button>
+          <p style="font-size:12px;text-align:center;margin-top:14px;color:var(--muted)">
+            Already have an account? <a href="javascript:void(0)" onclick="switchAuthTab('signin')" style="color:var(--gold-dark);font-weight:600;text-decoration:underline">Sign in</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO GALLERY & SUITE DETAILS MODAL -->
+  <div class="modal-backdrop hidden" id="gallery-modal">
+    <div class="modal" style="max-width:680px">
+      <button class="modal-close" id="gallery-modal-close" aria-label="Close">×</button>
+      <p class="eyebrow" id="gallery-room-eyebrow">SUITE SHOWCASE</p>
+      <h2 id="gallery-room-title" style="margin-bottom:4px">Room Details</h2>
+      <p id="gallery-room-subtitle" class="muted" style="margin-top:0;margin-bottom:14px"></p>
+      <div id="gallery-main-view" class="gallery-main-img"></div>
+      <div id="gallery-thumbs-view" class="gallery-thumbs"></div>
+      <div id="gallery-specs-view" class="gallery-specs-grid"></div>
+      <div style="margin-bottom:18px">
+        <strong style="display:block;margin-bottom:6px;font-size:12px">Room Highlights & Inclusions</strong>
+        <p id="gallery-desc-view" style="font-size:12px;color:var(--muted);line-height:1.7;margin:0"></p>
+        <div id="gallery-amenities-view" class="amenity-chips" style="margin-top:10px"></div>
+      </div>
+      <button class="btn btn-dark btn-full" id="gallery-book-btn">Proceed to Reserve this Suite →</button>
+    </div>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-backdrop hidden" id="booking-modal">
+    <div class="modal">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <p class="eyebrow">RESERVE YOUR STAY</p>
+      <h2 id="modal-room-title">Room reservation</h2>
+      <p id="modal-room-subtitle" class="muted"></p>
+      <form id="booking-form" class="stack-form">
+        <input type="hidden" id="booking-room-number">
+        <div class="two-col">
+          <label>Full name
+            <input id="guest-name" required maxlength="100" placeholder="Your name">
+          </label>
+          <label>Phone number
+            <input id="guest-phone" required maxlength="25" placeholder="Your phone">
+          </label>
+        </div>
+        <label>Email address
+          <input type="email" id="guest-email" required placeholder="you@example.com">
+          <small id="guest-email-hint" class="muted hidden" style="font-size:10px;margin-top:2px">Locked to your signed-in account email.</small>
+        </label>
+        <div class="two-col">
+          <label>Check-in
+            <input type="date" id="booking-in" required>
+          </label>
+          <label>Check-out
+            <input type="date" id="booking-out" required>
+          </label>
+        </div>
+        <label>Number of guests
+          <select id="booking-guests">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+          </select>
+        </label>
+        <div id="booking-estimate" class="estimate">Choose dates to estimate your total.</div>
+
+        <!-- PAYMENT METHOD & GUARANTEE SECTION -->
+        <div class="booking-payment-section">
+          <label style="font-weight:700;font-size:11px;color:var(--ink);letter-spacing:0.8px;margin-bottom:8px;display:block;text-transform:uppercase">
+            Payment Option & Guarantee
+          </label>
+          <div class="payment-options-grid">
+            <label class="payment-option-card active" id="pay-opt-card">
+              <input type="radio" name="booking-payment-type" value="CARD" checked onchange="toggleBookingPaymentMethod('CARD')">
+              <span class="pay-icon">💳</span>
+              <span class="pay-title">Credit / Debit Card</span>
+              <small class="pay-sub">Pay now & guarantee</small>
+            </label>
+            <label class="payment-option-card" id="pay-opt-upi">
+              <input type="radio" name="booking-payment-type" value="UPI" onchange="toggleBookingPaymentMethod('UPI')">
+              <span class="pay-icon">📱</span>
+              <span class="pay-title">UPI / Net Banking</span>
+              <small class="pay-sub">Instant GPay / QR</small>
+            </label>
+            <label class="payment-option-card" id="pay-opt-hotel">
+              <input type="radio" name="booking-payment-type" value="HOTEL" onchange="toggleBookingPaymentMethod('HOTEL')">
+              <span class="pay-icon">🏨</span>
+              <span class="pay-title">Pay at Hotel</span>
+              <small class="pay-sub">Settle at check-in</small>
+            </label>
+          </div>
+
+          <!-- Card Details Input -->
+          <div id="booking-card-fields" class="payment-subpanel">
+            <div class="two-col" style="margin-bottom:8px">
+              <label>Cardholder Name
+                <input id="card-holder" placeholder="Name on card">
+              </label>
+              <label>Card Number
+                <input id="card-number" maxlength="19" placeholder="4532 •••• •••• 8892">
+              </label>
+            </div>
+            <div class="two-col">
+              <label>Expiry (MM/YY)
+                <input id="card-expiry" maxlength="5" placeholder="12/28">
+              </label>
+              <label>CVV / CVC
+                <input id="card-cvv" type="password" maxlength="4" placeholder="•••">
+              </label>
+            </div>
+          </div>
+
+          <!-- UPI Details Input -->
+          <div id="booking-upi-fields" class="payment-subpanel hidden">
+            <label>UPI ID / VPA
+              <input id="upi-vpa" placeholder="username@okaxis or mobile@upi">
+            </label>
+            <p style="font-size:11px;color:var(--muted);margin:6px 0 0">Instant simulated verification via your mobile UPI app.</p>
+          </div>
+
+          <!-- Pay at Hotel Details -->
+          <div id="booking-hotel-fields" class="payment-subpanel hidden">
+            <p style="font-size:11.5px;color:#35443d;margin:0;line-height:1.6">
+              ✓ <strong>Zero upfront payment today.</strong> Your room reservation will be immediately confirmed and held. You can pay upon arrival at the reception desk.
+            </p>
+          </div>
+        </div>
+
+        <button class="btn btn-dark btn-full" type="submit" id="booking-submit-btn">Confirm reservation →</button>
+        <p class="fine-print">Secure simulated payment transaction with automated digital GST invoice generation.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- INVOICE & BILLING MODAL -->
+  <div class="modal-backdrop hidden" id="invoice-modal">
+    <div class="modal" style="max-width:620px">
+      <button class="modal-close" id="invoice-modal-close" aria-label="Close">×</button>
+      <p class="eyebrow">HAVEN HOUSE HOTEL · INVOICE</p>
+      <div id="invoice-modal-body">
+        <div class="loading">Loading invoice details…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOMER ONLINE PAYMENT MODAL -->
+  <div class="modal-backdrop hidden" id="cust-payment-modal">
+    <div class="modal" style="max-width:440px">
+      <button class="modal-close" id="cust-payment-modal-close" aria-label="Close">×</button>
+      <p class="eyebrow">HAVEN HOUSE · GUEST CHECKOUT</p>
+      <h2>Pay balance online</h2>
+      <p class="muted">Settle your outstanding reservation balance securely.</p>
+      <form id="cust-payment-form" class="stack-form">
+        <input type="hidden" id="cust-pay-res-id">
+        <div class="estimate" style="background:#f7f4ed;border:1px solid #c5a059;color:var(--ink);padding:14px">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted)">Outstanding Balance:</div>
+          <strong id="cust-pay-balance" style="font:26px var(--serif);color:var(--ink);display:block;margin-top:2px">₹0.00</strong>
+        </div>
+
+        <label>Payment Method
+          <select id="cust-pay-method">
+            <option value="CREDIT_CARD">Credit / Debit Card (Visa, MasterCard, Amex)</option>
+            <option value="UPI">UPI Instant Pay (GPay, PhonePe, Paytm)</option>
+            <option value="NET_BANKING">Net Banking (HDFC, ICICI, SBI, Axis)</option>
+          </select>
+        </label>
+
+        <label>Cardholder / Account Name
+          <input id="cust-pay-name" required placeholder="Name on account">
+        </label>
+
+        <label>Card Number / UPI VPA
+          <input id="cust-pay-details" required placeholder="4532 •••• •••• 1234 or user@upi">
+        </label>
+
+        <div class="two-col">
+          <label>Expiry (MM/YY)
+            <input id="cust-pay-expiry" maxlength="5" placeholder="12/28">
+          </label>
+          <label>CVV / CVC
+            <input id="cust-pay-cvv" type="password" maxlength="4" placeholder="•••">
+          </label>
+        </div>
+
+        <button class="btn btn-dark btn-full" type="submit" id="cust-pay-submit-btn">Pay balance now →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RECORD PAYMENT MODAL -->
+  <div class="modal-backdrop hidden" id="payment-modal">
+    <div class="modal" style="max-width:440px">
+      <button class="modal-close" id="payment-modal-close" aria-label="Close">×</button>
+      <p class="eyebrow">FRONT DESK PAYMENT</p>
+      <h2>Record payment</h2>
+      <p class="muted" id="payment-modal-desc">Record a payment received for Reservation #</p>
+      <form id="payment-form" class="stack-form">
+        <input type="hidden" id="payment-res-id">
+        <label>Amount to pay (₹)
+          <input type="number" step="0.01" min="1" id="payment-amount" required>
+        </label>
+        <label>Payment method
+          <select id="payment-method">
+            <option value="CASH">CASH</option>
+            <option value="CARD">CREDIT / DEBIT CARD (SIMULATION)</option>
+            <option value="UPI">UPI / QR CODE</option>
+            <option value="FRONT_DESK_SIMULATION">FRONT DESK SIMULATION</option>
+          </select>
+        </label>
+        <button class="btn btn-dark btn-full" type="submit">Record payment →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD CHARGE MODAL -->
+  <div class="modal-backdrop hidden" id="charge-modal">
+    <div class="modal" style="max-width:440px">
+      <button class="modal-close" id="charge-modal-close" aria-label="Close">×</button>
+      <p class="eyebrow">BILLING ADJUSTMENT</p>
+      <h2>Add room charge</h2>
+      <p class="muted">Authorized Managers and Administrators only</p>
+      <form id="charge-form" class="stack-form">
+        <input type="hidden" id="charge-res-id">
+        <label>Charge amount (₹)
+          <input type="number" step="0.01" min="1" id="charge-amount" required placeholder="500">
+        </label>
+        <label>Description / Item
+          <input type="text" id="charge-description" required maxlength="150" placeholder="e.g. Room service, Spa, Mini-bar">
+        </label>
+        <button class="btn btn-dark btn-full" type="submit">Post charge →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APPLY DISCOUNT MODAL -->
+  <div class="modal-backdrop hidden" id="discount-modal">
+    <div class="modal" style="max-width:440px">
+      <button class="modal-close" id="discount-modal-close" aria-label="Close">×</button>
+      <p class="eyebrow">BILLING ADJUSTMENT</p>
+      <h2>Apply discount</h2>
+      <p class="muted">Authorized Managers and Administrators only</p>
+      <form id="discount-form" class="stack-form">
+        <input type="hidden" id="discount-res-id">
+        <label>Discount amount (₹)
+          <input type="number" step="0.01" min="1" id="discount-amount" required placeholder="500">
+        </label>
+        <label>Reason / Promotion
+          <input type="text" id="discount-reason" required maxlength="150" placeholder="e.g. Loyalty discount, Management courtesy">
+        </label>
+        <button class="btn btn-dark btn-full" type="submit">Apply discount →</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
